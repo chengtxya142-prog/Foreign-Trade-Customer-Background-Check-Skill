@@ -1,8 +1,8 @@
-# Operating rules / 执行规则 — V2.0.9
+# Operating rules / 执行规则 — V2.0.10
 
 ## Configuration and scope
 
-Use [discovery and execution gate](discovery-and-gate.md) for new research from discovery or named targets. Use the approved seller snapshot and record relevant MOQ/price/delivery/compliance/service capabilities, exclusions and language. Unknown seller capability is not a promise.
+Use [discovery and execution gate](discovery-and-gate.md) for new research from discovery or named targets. Use the approved seller snapshot when one exists (a direct named-target check may run without one; then seller-dependent judgments stay "未评估") and record relevant MOQ/price/delivery/compliance/service capabilities, exclusions and language. Unknown seller capability is not a promise.
 
 **Run ID.** Use `RUN-{date of first run}-{candidate ID}`, e.g. `RUN-2026-11-11-CAND-002`; if candidate IDs could repeat across discovery tasks, prefix the discovery ID. Later quick or deep checks, refreshes and re-evaluations of the same target keep the same Run ID so the customer's history stays in one thread; each entry records its own check date, stage and profile revision. Open a new Run ID only for a different legal entity, or for a complete new investigation the operator asks for.
 
@@ -25,7 +25,7 @@ Map by responsibility, not matching F numbers. A fact has one maintained owner; 
 
 ## Sequence and routing
 
-**Two stages: quick check, then deep check.** After the start confirmation, run a quick check first: F1 identity (including email domains), basic business and product fit against the confirmed profile, the company entrance and any contacts found on the way, and obvious F5 risks. Present it with a recommendation (pass, park or stop), the main gaps and the contacts found with their relevance, then ask the operator to choose: save the quick result to the CRM (a separate confirmed write plan), pass the target to a deep check, or stop/park. One message may choose more than one, e.g. “写入 Twenty，并通过深查”. The deep check covers the remaining F2–F6 work (procurement and Why now, decision chain and backup routes, seller-buyer feasibility, next action and, on request, a draft) and starts only on an explicit pass for that target, unless the operator approved a deep check in the start confirmation itself. A target in `identity_conflict` cannot pass until the conflict is resolved. Every result and CRM Note names its stage (快查 / 深查), date and pass basis.
+**Two stages: quick check, then deep check.** After the start confirmation, or at once for a direct named-target request, run a quick check first: F1 identity (including email domains), basic business and product fit against the confirmed profile (or "未评估" when there is none), the company entrance and any contacts found on the way, and obvious F5 risks. Present it with a recommendation (pass, park or stop), the main gaps and the contacts found with their relevance, then ask the operator to choose: save the quick result to the CRM (a separate confirmed write plan), pass the target to a deep check, or stop/park. One message may choose more than one, e.g. “写入 Twenty，并通过深查”. The deep check covers the remaining F2–F6 work (procurement and Why now, decision chain and backup routes, seller-buyer feasibility, next action and, on request, a draft) and starts only on an explicit pass for that target, unless the operator approved a deep check in the start confirmation itself or the direct request asked for a full or deep check. A target in `identity_conflict` cannot pass until the conflict is resolved. Every result and CRM Note names its stage (快查 / 深查), date and pass basis.
 
 After the applicable execution gate: read existing records → establish scope → F1 → F2/F3/company routes → lightweight personnel discovery → F5 routing → justified deeper work/F6 → delivery and action assessment → transaction checks when triggered → save/read back within authorized scope.
 
