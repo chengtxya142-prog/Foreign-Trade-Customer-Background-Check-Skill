@@ -1,4 +1,4 @@
-# Interactive intake forms — V2.0.9
+# Interactive intake forms — V2.0.10
 
 When the host can render an interactive form whose submission comes back to the conversation (see the capability check below; in the Claude desktop app and claude.ai this is the inline widget tool), present the operator profile card, the candidate list and manual candidate entry as forms. Otherwise use the text cards and explicit text confirmations in [discovery and execution gate](discovery-and-gate.md). Forms change how input is collected, never what counts as confirmation.
 
@@ -18,6 +18,7 @@ Decide this before showing the profile card, every time; do not assume text mode
 
 ## Profile form (`PROFILE-rN`)
 
+- Used for prospect discovery only. A direct named-target check shows no profile form or candidate form; it starts researching at once.
 - One form with six free-text fields: company, industry, products/services, target markets, customer types, cooperation objective. Every field accepts free text; offer common values only as optional suggestions (e.g. a datalist), never as a closed list.
 - Prefill only retrievable defaults with a known source, or values the operator stated about their own business in the current conversation, and show each prefill's source. Words describing the target (e.g. "德国的包装分销商") are not the seller's own market or customer type unless the operator says so; leave unknown fields empty with a short example placeholder. All six are required.
 - A separate **确认画像 / Confirm profile** button. Validate on click and show which fields are still empty; do not accept a partial card.
