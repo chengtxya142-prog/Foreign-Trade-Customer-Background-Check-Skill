@@ -1,7 +1,7 @@
-# 外贸客户背调模型 · V1.0.0
+# 外贸客户背调模型 · V1.0.1
 
 **Foreign Trade Customer Background Check Model**  
-Skill ID: `gtcbi` (use `/gtcbi` in Claude Code, `$gtcbi` in Codex)
+Skill ID: `foreign-trade-customer-background-check-skill` (use `/foreign-trade-customer-background-check-skill` in Claude Code, `$foreign-trade-customer-background-check-skill` in Codex)
 
 An AI-assisted, cross-industry workflow for B2B prospect discovery and customer research. The model helps sales and business development teams move from a market or product idea to a shortlist of prospects, then investigate only the customers explicitly approved by the operator.
 
@@ -17,36 +17,36 @@ The project is delivered as a reusable **Skill**, supported by operating rules, 
 
 ## Install
 
-Download `Foreign-Trade-Customer-Background-Check-Model-<version>.zip` from the [latest release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest). It contains one folder, `gtcbi/`, a self-contained [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`, `references/`, `scripts/`, `examples/`, `assets/`, `INSTALL.md`). Upload the zip as is, or unzip it and copy the whole `gtcbi` folder to your agent's skill directory:
+Download `Foreign-Trade-Customer-Background-Check-Model-<version>.zip` from the [latest release](https://github.com/chengtxya142-prog/Foreign-Trade-Customer-Background-Check-Skill/releases/latest). It contains one folder, `foreign-trade-customer-background-check-skill/`, a self-contained [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`, `references/`, `scripts/`, `examples/`, `assets/`, `INSTALL.md`). Upload the zip as is, or unzip it and copy the whole `foreign-trade-customer-background-check-skill` folder to your agent's skill directory:
 
 | Agent | Personal install | Per-project install |
 | --- | --- | --- |
 | Claude.ai / Claude desktop app | Upload the zip under Settings → Capabilities → Skills | — |
-| Claude Code | `~/.claude/skills/gtcbi` | `<repo>/.claude/skills/gtcbi` |
-| Codex (CLI / app) | `~/.codex/skills/gtcbi` | `<repo>/.agents/skills/gtcbi` |
-| Google Antigravity | `~/.gemini/config/skills/gtcbi` (older versions: `~/.gemini/antigravity/skills/gtcbi`) | `<repo>/.agents/skills/gtcbi` |
-| Gemini CLI | `~/.gemini/skills/gtcbi` | `<repo>/.gemini/skills/gtcbi` |
-| Hermes Agent | `~/.hermes/skills/gtcbi` | — |
+| Claude Code | `~/.claude/skills/foreign-trade-customer-background-check-skill` | `<repo>/.claude/skills/foreign-trade-customer-background-check-skill` |
+| Codex (CLI / app) | `~/.codex/skills/foreign-trade-customer-background-check-skill` | `<repo>/.agents/skills/foreign-trade-customer-background-check-skill` |
+| Google Antigravity | `~/.gemini/config/skills/foreign-trade-customer-background-check-skill` (older versions: `~/.gemini/antigravity/skills/foreign-trade-customer-background-check-skill`) | `<repo>/.agents/skills/foreign-trade-customer-background-check-skill` |
+| Gemini CLI | `~/.gemini/skills/foreign-trade-customer-background-check-skill` | `<repo>/.gemini/skills/foreign-trade-customer-background-check-skill` |
+| Hermes Agent | `~/.hermes/skills/foreign-trade-customer-background-check-skill` | — |
 
-Per-project, `<repo>/.agents/skills/gtcbi` is read by both Codex and Antigravity. The folder name must stay `gtcbi` (it matches the skill's `name`).
+Per-project, `<repo>/.agents/skills/foreign-trade-customer-background-check-skill` is read by both Codex and Antigravity. The folder name must stay `foreign-trade-customer-background-check-skill` (it matches the skill's `name`).
 
 ```sh
 # macOS / Linux (example: Codex). Swap the target for another agent.
-git clone https://github.com/chengtxya142-prog/gtcbi-cc.git
-cp -R gtcbi-cc/skills/gtcbi ~/.codex/skills/
+git clone https://github.com/chengtxya142-prog/Foreign-Trade-Customer-Background-Check-Skill.git
+cp -R Foreign-Trade-Customer-Background-Check-Skill/skills/foreign-trade-customer-background-check-skill ~/.codex/skills/
 ```
 
 ```powershell
 # Windows PowerShell (example: Claude Code)
-git clone https://github.com/chengtxya142-prog/gtcbi-cc.git
-Copy-Item -Recurse gtcbi-cc\skills\gtcbi "$HOME\.claude\skills\"
+git clone https://github.com/chengtxya142-prog/Foreign-Trade-Customer-Background-Check-Skill.git
+Copy-Item -Recurse Foreign-Trade-Customer-Background-Check-Skill\skills\foreign-trade-customer-background-check-skill "$HOME\.claude\skills\"
 ```
 
 Restart the agent or open a new session. Skill folder locations can change between agent releases; check your agent's skill documentation if the skill is not picked up.
 
 ## Get started
 
-1. Ask in English or Chinese (e.g. "帮我找德国的包装分销商" or "背调这家公司"), or call the skill by name (`$gtcbi` in Codex, `/gtcbi` in Claude Code). Assistants without skill support can be given [`skills/gtcbi/SKILL.md`](skills/gtcbi/SKILL.md) and its referenced files as context.
+1. Ask in English or Chinese (e.g. "帮我找德国的包装分销商" or "背调这家公司"), or call the skill by name (`$foreign-trade-customer-background-check-skill` in Codex, `/foreign-trade-customer-background-check-skill` in Claude Code). Assistants without skill support can be given [`skills/foreign-trade-customer-background-check-skill/SKILL.md`](skills/foreign-trade-customer-background-check-skill/SKILL.md) and its referenced files as context.
 2. Describe your company, products, target market and goal—or provide a company you already want to research.
 3. Confirm the run-specific configuration and keyword pack. Review the candidate list, then explicitly select and approve the customers to investigate.
 
@@ -54,10 +54,10 @@ The host assistant must provide the authorized search, source-reading, interacti
 
 ## Optional: save results to Twenty CRM
 
-GTCBI can save finished research into a [Twenty](https://twenty.com) workspace (cloud or self-hosted). It is one-way (GTCBI → Twenty), optional, and never happens without your confirmation.
+The skill can save finished research into a [Twenty](https://twenty.com) workspace (cloud or self-hosted). It is one-way (skill → Twenty), optional, and never happens without your confirmation.
 
 1. In Twenty, open **Settings → AI → MCP Server** and add the connection snippet to your agent (OAuth is recommended; do not paste API keys into chat).
-2. Optionally add the GTCBI fields listed in the [sync rules](skills/gtcbi/references/crm-twenty.md) to Companies (decision, research date, run ID, candidate ID, status, key gap).
+2. Optionally add the background-check fields listed in the [sync rules](skills/foreign-trade-customer-background-check-skill/references/crm-twenty.md) to Companies (decision, research date, run ID, candidate ID, status, key gap).
 3. After a research run, say "把背调结果存到 Twenty". The agent shows a write plan; reply "确认写入 Twenty" to proceed.
 
 Companies are matched before being created, existing CRM values are not overwritten, email drafts are saved as not-sent notes, and the agent reports what was created, updated, skipped or failed after reading the records back. On 2026-11-11 an agent wrote companies, notes, tasks, a contact and a draft note to a live Twenty Cloud workspace through its MCP server.
@@ -85,7 +85,7 @@ Companies are matched before being created, existing CRM values are not overwrit
 
 ### 安装
 
-从 [最新 Release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest) 下载 `Foreign-Trade-Customer-Background-Check-Model-<版本>.zip`。Claude.ai / Claude 桌面版：在“设置 → 功能 → 技能”直接上传该 zip。其他应用：解压后把整个 `gtcbi` 文件夹复制到技能目录——Claude Code `~/.claude/skills/`，Codex `~/.codex/skills/`，Google Antigravity `~/.gemini/config/skills/`（旧版 `~/.gemini/antigravity/skills/`），Gemini CLI `~/.gemini/skills/`，Hermes `~/.hermes/skills/`；项目内安装用 `<项目>/.agents/skills/`（Codex 和 Antigravity 都会读取）。文件夹名必须保持 `gtcbi`。重启或新开会话后，用中文提问（如“对 Wellbots 进行背调”）或输入 `/gtcbi` 即可使用。
+从 [最新 Release](https://github.com/chengtxya142-prog/Foreign-Trade-Customer-Background-Check-Skill/releases/latest) 下载 `Foreign-Trade-Customer-Background-Check-Model-<版本>.zip`。Claude.ai / Claude 桌面版：在“设置 → 功能 → 技能”直接上传该 zip。其他应用：解压后把整个 `foreign-trade-customer-background-check-skill` 文件夹复制到技能目录——Claude Code `~/.claude/skills/`，Codex `~/.codex/skills/`，Google Antigravity `~/.gemini/config/skills/`（旧版 `~/.gemini/antigravity/skills/`），Gemini CLI `~/.gemini/skills/`，Hermes `~/.hermes/skills/`；项目内安装用 `<项目>/.agents/skills/`（Codex 和 Antigravity 都会读取）。文件夹名必须保持 `foreign-trade-customer-background-check-skill`。重启或新开会话后，用中文提问（如“对 Wellbots 进行背调”）或输入 `/foreign-trade-customer-background-check-skill` 即可使用。
 
 ### 两种使用方式
 
@@ -112,20 +112,20 @@ Companies are matched before being created, existing CRM values are not overwrit
 
 | 入口 | 内容 |
 | --- | --- |
-| [Skill](skills/gtcbi/SKILL.md) | 使用入口与任务路由 |
-| [Discovery & approval](skills/gtcbi/references/discovery-and-gate.md) | 客户发现、选择和启动确认规则 |
-| [Operating rules](skills/gtcbi/references/rules.md) | 完整背调执行规则 |
-| [Output contract](skills/gtcbi/references/output-contract.md) | 交付内容与四表输出规范 |
-| [Intake forms](skills/gtcbi/references/forms.md) | 画像表单、候选勾选、手动添加客户的交互表单规则与参考实现 |
-| [Social sources](skills/gtcbi/references/social-sources.md) | 社媒链接作为线索、使用操作人登录账号读取的同意与防封号限制 |
-| [Twenty CRM sync](skills/gtcbi/references/crm-twenty.md) | 可选：把背调结果单向写入 Twenty CRM 的规则 |
-| [Official sources](skills/gtcbi/references/official-sources.md) | 可选：各国企业登记、欧盟 VIES、LEI、域名注册查询等官方核验来源清单 |
-| [Structured records](skills/gtcbi/references/discovery-record.md) | 可选结构化记录与离线校验说明 |
-| [Examples](skills/gtcbi/examples/) · [Tests](tests/) · [Evals](evals/discovery-gate.json) | 合成示例、回归测试与行为场景 |
+| [Skill](skills/foreign-trade-customer-background-check-skill/SKILL.md) | 使用入口与任务路由 |
+| [Discovery & approval](skills/foreign-trade-customer-background-check-skill/references/discovery-and-gate.md) | 客户发现、选择和启动确认规则 |
+| [Operating rules](skills/foreign-trade-customer-background-check-skill/references/rules.md) | 完整背调执行规则 |
+| [Output contract](skills/foreign-trade-customer-background-check-skill/references/output-contract.md) | 交付内容与四表输出规范 |
+| [Intake forms](skills/foreign-trade-customer-background-check-skill/references/forms.md) | 画像表单、候选勾选、手动添加客户的交互表单规则与参考实现 |
+| [Social sources](skills/foreign-trade-customer-background-check-skill/references/social-sources.md) | 社媒链接作为线索、使用操作人登录账号读取的同意与防封号限制 |
+| [Twenty CRM sync](skills/foreign-trade-customer-background-check-skill/references/crm-twenty.md) | 可选：把背调结果单向写入 Twenty CRM 的规则 |
+| [Official sources](skills/foreign-trade-customer-background-check-skill/references/official-sources.md) | 可选：各国企业登记、欧盟 VIES、LEI、域名注册查询等官方核验来源清单 |
+| [Structured records](skills/foreign-trade-customer-background-check-skill/references/discovery-record.md) | 可选结构化记录与离线校验说明 |
+| [Examples](skills/foreign-trade-customer-background-check-skill/examples/) · [Tests](tests/) · [Evals](evals/discovery-gate.json) | 合成示例、回归测试与行为场景 |
 | [Changelog](CHANGELOG.md) | 版本更新记录 |
 
 ## Acknowledgments / 致谢
 
-Thanks to the [Twenty team and contributors](https://github.com/twentyhq/twenty/graphs/contributors) for building and maintaining [Twenty](https://github.com/twentyhq/twenty), the open-source CRM supported by GTCBI's optional integration.
+Thanks to the [Twenty team and contributors](https://github.com/twentyhq/twenty/graphs/contributors) for building and maintaining [Twenty](https://github.com/twentyhq/twenty), the open-source CRM supported by this skill's optional integration.
 
-感谢 [Twenty 项目团队及贡献者](https://github.com/twentyhq/twenty/graphs/contributors) 开发和维护开源 CRM 项目 [Twenty](https://github.com/twentyhq/twenty)，为 GTCBI 的可选 CRM 集成提供支持。
+感谢 [Twenty 项目团队及贡献者](https://github.com/twentyhq/twenty/graphs/contributors) 开发和维护开源 CRM 项目 [Twenty](https://github.com/twentyhq/twenty)，为本技能的可选 CRM 集成提供支持。

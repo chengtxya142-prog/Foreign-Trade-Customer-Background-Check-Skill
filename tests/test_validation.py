@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "skills" / "gtcbi"
+ROOT = Path(__file__).resolve().parents[1] / "skills" / "foreign-trade-customer-background-check-skill"
 sys.path.insert(0, str(ROOT / 'scripts'))
 from validate_run import validate
 

@@ -1,8 +1,8 @@
-"""Build dist/Foreign-Trade-Customer-Background-Check-Model-<VERSION>.zip with a single top-level gtcbi/ folder (Agent Skills layout)."""
+"""Build dist/Foreign-Trade-Customer-Background-Check-Model-<VERSION>.zip with a single top-level foreign-trade-customer-background-check-skill/ folder (Agent Skills layout)."""
 import pathlib, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "gtcbi"
+SKILL = ROOT / "skills" / "foreign-trade-customer-background-check-skill"
 SKIP_DIRS = {"__pycache__", ".git"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 
@@ -21,7 +21,7 @@ def main() -> int:
     )
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for p in files:
-            arc = "gtcbi/" + p.relative_to(SKILL).as_posix()
+            arc = "foreign-trade-customer-background-check-skill/" + p.relative_to(SKILL).as_posix()
             info = zipfile.ZipInfo(arc, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1] / "skills" / "gtcbi"
+ROOT = Path(__file__).resolve().parents[1] / "skills" / "foreign-trade-customer-background-check-skill"
 SYNTHETIC_RECORD = ROOT / "examples/synthetic-discovery.json"
 
 
@@ -19,7 +19,7 @@ class DiscoveryCliTests(unittest.TestCase):
         self.assertEqual(result.returncode, expected_exit_code, result.stderr)
         self.assertEqual(result.stderr, "")
         payload = json.loads(result.stdout)
-        self.assertEqual(payload["model_version"], "1.0.0")
+        self.assertEqual(payload["model_version"], "1.0.1")
         return payload["issues"]
 
     def test_synthetic_pending_example(self):
