@@ -3,7 +3,7 @@
 
 def discovery_fixture():
     return {
-        "model_version": "2.0.10",
+        "model_version": "1.0.0",
         "discovery_schema": "discovery-gate-v1",
         "synthetic": True,
         "discovery_id": "SYN-DISC-001",

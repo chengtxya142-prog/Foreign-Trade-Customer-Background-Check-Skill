@@ -1,4 +1,4 @@
-# Interactive intake forms — V2.0.10
+# Interactive intake forms — V1.0.0
 
 When the host can render an interactive form whose submission comes back to the conversation (see the capability check below; in the Claude desktop app and claude.ai this is the inline widget tool), present the operator profile card, the candidate list and manual candidate entry as forms. Otherwise use the text cards and explicit text confirmations in [discovery and execution gate](discovery-and-gate.md). Forms change how input is collected, never what counts as confirmation.
 
