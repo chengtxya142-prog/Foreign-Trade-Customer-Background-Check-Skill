@@ -1,13 +1,13 @@
-# GTCBI · V2.0.10
+# 外贸客户背调模型 · V1.0.0
 
-**Global Trade Customer Background Investigation**  
-**全球外贸客户背景调查模型**
+**Foreign Trade Customer Background Check Model**  
+Skill ID: `gtcbi` (use `/gtcbi` in Claude Code, `$gtcbi` in Codex)
 
-An AI-assisted, cross-industry workflow for B2B prospect discovery and customer research. GTCBI helps sales and business development teams move from a market or product idea to a shortlist of prospects, then investigate only the customers explicitly approved by the operator.
+An AI-assisted, cross-industry workflow for B2B prospect discovery and customer research. The model helps sales and business development teams move from a market or product idea to a shortlist of prospects, then investigate only the customers explicitly approved by the operator.
 
 The project is delivered as a reusable **Skill**, supported by operating rules, output specifications, synthetic examples and optional offline validators. It is not a standalone application or an autonomous lead-generation service.
 
-## What GTCBI helps you do
+## What it helps you do
 
 - **Define the opportunity:** confirm the seller company, industry, products, target markets and cooperation goals for each run.
 - **Discover relevant prospects:** use editable recommendations, custom keywords or a combination of both.
@@ -17,15 +17,18 @@ The project is delivered as a reusable **Skill**, supported by operating rules, 
 
 ## Install
 
-`skills/gtcbi` is a self-contained [Agent Skills](https://agentskills.io/specification) folder: `SKILL.md`, `references/`, the optional validators in `scripts/` and the synthetic `examples/`. Copy that whole folder (not just `SKILL.md`) to your agent's skill directory:
+Download `gtcbi-<version>.zip` from the [latest release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest). It contains one folder, `gtcbi/`, a self-contained [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`, `references/`, `scripts/`, `examples/`, `assets/`, `INSTALL.md`). Upload the zip as is, or unzip it and copy the whole `gtcbi` folder to your agent's skill directory:
 
 | Agent | Personal install | Per-project install |
 | --- | --- | --- |
-| Codex (CLI / app) | `~/.codex/skills/gtcbi` | `<repo>/.agents/skills/gtcbi` |
+| Claude.ai / Claude desktop app | Upload the zip under Settings → Capabilities → Skills | — |
 | Claude Code | `~/.claude/skills/gtcbi` | `<repo>/.claude/skills/gtcbi` |
-| Claude.ai / Claude app | Zip the `gtcbi` folder and upload it under Settings → Capabilities → Skills | — |
-| Hermes Agent | `~/.hermes/skills/gtcbi` | — |
+| Codex (CLI / app) | `~/.codex/skills/gtcbi` | `<repo>/.agents/skills/gtcbi` |
+| Google Antigravity | `~/.gemini/config/skills/gtcbi` (older versions: `~/.gemini/antigravity/skills/gtcbi`) | `<repo>/.agents/skills/gtcbi` |
 | Gemini CLI | `~/.gemini/skills/gtcbi` | `<repo>/.gemini/skills/gtcbi` |
+| Hermes Agent | `~/.hermes/skills/gtcbi` | — |
+
+Per-project, `<repo>/.agents/skills/gtcbi` is read by both Codex and Antigravity. The folder name must stay `gtcbi` (it matches the skill's `name`).
 
 ```sh
 # macOS / Linux (example: Codex). Swap the target for another agent.
@@ -39,7 +42,7 @@ git clone https://github.com/chengtxya142-prog/gtcbi-cc.git
 Copy-Item -Recurse gtcbi-cc\skills\gtcbi "$HOME\.claude\skills\"
 ```
 
-Restart the agent or open a new session. Skill folder locations can change between agent releases; check your agent's skill documentation if GTCBI is not picked up.
+Restart the agent or open a new session. Skill folder locations can change between agent releases; check your agent's skill documentation if the skill is not picked up.
 
 ## Get started
 
@@ -63,7 +66,7 @@ Companies are matched before being created, existing CRM values are not overwrit
 
 ## 中文介绍
 
-GTCBI 是面向外贸销售与商务拓展的**跨行业 B2B 客户发现与背景调查工作流**。
+外贸客户背调模型是面向外贸销售与商务拓展的**跨行业 B2B 客户发现与背景调查工作流**。
 
 它将“明确开发方向、寻找目标客户、人工确认、深入背调、形成行动建议”整理为可复用的 Skill，帮助操作人有依据地判断：**客户是否匹配、合作机会在哪里、还缺哪些信息，以及下一步该做什么。**
 
@@ -82,7 +85,7 @@ GTCBI 是面向外贸销售与商务拓展的**跨行业 B2B 客户发现与背�
 
 ### 安装
 
-把整个 `skills/gtcbi` 文件夹复制到所用 Agent 的技能目录：Codex `~/.codex/skills/`，Claude Code `~/.claude/skills/`，Hermes `~/.hermes/skills/`，Gemini CLI `~/.gemini/skills/`；Claude.ai 把该文件夹打包为 zip 后在“设置 → 功能 → 技能”上传。重启或新开会话后，用中文提问即可触发。
+从 [最新 Release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest) 下载 `gtcbi-<版本>.zip`。Claude.ai / Claude 桌面版：在“设置 → 功能 → 技能”直接上传该 zip。其他应用：解压后把整个 `gtcbi` 文件夹复制到技能目录——Claude Code `~/.claude/skills/`，Codex `~/.codex/skills/`，Google Antigravity `~/.gemini/config/skills/`（旧版 `~/.gemini/antigravity/skills/`），Gemini CLI `~/.gemini/skills/`，Hermes `~/.hermes/skills/`；项目内安装用 `<项目>/.agents/skills/`（Codex 和 Antigravity 都会读取）。文件夹名必须保持 `gtcbi`。重启或新开会话后，用中文提问（如“对 Wellbots 进行背调”）或输入 `/gtcbi` 即可使用。
 
 ### 两种使用方式
 

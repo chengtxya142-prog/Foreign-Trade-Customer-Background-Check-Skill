@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0（首个正式发布）
+
+- **更名：** 项目名称改为“外贸客户背调模型”（Foreign Trade Customer Background Check Model）。技能 ID 保持 `gtcbi`（安装文件夹名和 `/gtcbi`、`$gtcbi` 调用方式不变）；Twenty CRM 中的 `GTCBI …` 自定义字段名不变。
+- **版本号：** 首个正式发布定为 1.0.0，功能与开发版 2.0.10 相同；下方 2.0.1–2.0.10 为正式发布前的开发版本记录。
+- **发布包：** 新增 `tools/build_release.py`，生成 `dist/gtcbi-<版本>.zip`，压缩包内只有一个 `gtcbi/` 文件夹（符合 Agent Skills 规范），可直接上传到 Claude.ai / Claude 桌面版，或解压后复制到 Claude Code、Codex、Google Antigravity、Gemini CLI、Hermes 的技能目录。技能文件夹内新增 `INSTALL.md`（中英文安装说明）；README 安装表补充 Google Antigravity 路径。
+
 ## 2.0.10
 
 - **调整（指定客户直接背调）：** 操作人点名要求背调某家公司（如“对 Wellbots 进行背调”“查一下 X”）时直接开始，不再展示画像卡、不登记候选、不要求开始确认；该请求本身即开始授权。默认做快查，请求中要求“完整背调 / 深查”时直接做深查。

@@ -1,4 +1,4 @@
-# Operating rules / 执行规则 — V2.0.10
+# Operating rules / 执行规则 — V1.0.0
 
 ## Configuration and scope
 
