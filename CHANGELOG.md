@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- **更名（技能 ID）：** 技能 ID 由 `gtcbi` 改为 `foreign-trade-customer-background-check-skill`（Foreign Trade Customer Background Check Skill）。技能文件夹、安装文件夹名、压缩包内文件夹和调用名同步更改：Claude Code 用 `/foreign-trade-customer-background-check-skill`，Codex 用 `$foreign-trade-customer-background-check-skill`；用中文提问（如“对 Wellbots 进行背调”）仍会自动触发。
+- **更名（仓库）：** GitHub 仓库由 `gtcbi-cc` 改为 `Foreign-Trade-Customer-Background-Check-Skill`，旧链接由 GitHub 自动跳转；README、`SKILL.md` 主页链接和安装命令同步更新。
+- **Twenty CRM：** 建议的自定义字段改名为 `Background check decision / date / run ID / candidate ID / status / key gap`，背调备注标题前缀改为 `背调`。已按旧版设置的工作区（`GTCBI …` 字段、`GTCBI 背调 …` 备注标题）继续可用：按工作区实际字段名写入，旧标题且同一 Run ID 的备注视为同一条，不重复创建。
+- **升级：** 先删除旧的 `gtcbi` 技能文件夹，再安装新文件夹；Claude.ai 需删除旧技能后重新上传。功能与 1.0.0 相同。
+
 ## 1.0.0（首个正式发布）
 
 - **更名：** 项目名称改为“外贸客户背调模型”（Foreign Trade Customer Background Check Model）。技能 ID 保持 `gtcbi`（安装文件夹名和 `/gtcbi`、`$gtcbi` 调用方式不变）；Twenty CRM 中的 `GTCBI …` 自定义字段名不变。

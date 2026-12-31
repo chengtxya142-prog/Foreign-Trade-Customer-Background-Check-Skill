@@ -1,4 +1,4 @@
-# Prospect discovery and execution gate — V1.0.0
+# Prospect discovery and execution gate — V1.0.1
 
 Discovery yields leads, selection marks intent, and final confirmation authorizes formal research for a specific set of targets and one configuration revision. None authorizes outreach.
 

@@ -1,6 +1,6 @@
-# Optional CRM sync: Twenty — V1.0.0
+# Optional CRM sync: Twenty — V1.0.1
 
-Saving GTCBI results into a [Twenty](https://twenty.com) workspace is an optional, separate action. It is never part of discovery, selection or research approval, and it is one-way: GTCBI results go into Twenty. Twenty records do not select candidates, approve research or change GTCBI conclusions.
+Saving research results into a [Twenty](https://twenty.com) workspace is an optional, separate action. It is never part of discovery, selection or research approval, and it is one-way: research results go into Twenty. Twenty records do not select candidates, approve research or change research conclusions.
 
 ## When this applies
 
@@ -23,12 +23,12 @@ Research approval does not authorize CRM writes. Before the first write of a syn
 
 ## What may be written
 
-| GTCBI result | Twenty record | Rules |
+| Research result | Twenty record | Rules |
 | --- | --- | --- |
 | Researched company | Company | Find first by normalized website domain, then exact name plus country. Update the match; create only when none exists. If several match or legal entities differ, stop for that customer and ask. |
 | Contacts and contact routes | Person linked to the company | Write the contacts found in F1–F6 or supplied by the operator, with the fields actually known (name, job title, company, and email or phone only when verified). Strongly relevant contacts (purchasing, category, decision chain) and weakly relevant ones (reception, general office, a salesperson) may both be written; label each one's relevance and route in the run Note, which is also attached to that Person, e.g. “前台，非强相关，可请求转介”. An unnamed entrance such as reception may be written as a role-labelled Person (e.g. first name `Reception`, last name `(unnamed)`) or kept in the Note; say which in the write plan. Contacts tied to an unresolved identity conflict stay in the pause Note unless the operator asks for a Person, which is then labelled “未核实，主体冲突”. The operator may add, edit or remove any contact in the plan before confirming. Never fill email or phone from guessed patterns, and never call anyone the decision maker without evidence. Find by email, then name plus company, before creating. |
 | Decision and summary | Company custom fields (below), else the Note | Write the decision exactly as concluded: follow / conditional follow / defer / stop. Never invent a score. |
-| Full report | Note attached to the company | Title `GTCBI 背调 {YYYY-MM-DD} {Run ID} {快查|深查}`, naming the stage of the result. Include decision, main opportunity and risk, F1–F6 summary, evidence list with sources and check dates, gaps with affected actions, missing deliverables, and evidence limits. Each sync of a new or refreshed run adds a new Note; do not overwrite earlier Notes. |
+| Full report | Note attached to the company | Title `背调 {YYYY-MM-DD} {Run ID} {快查|深查}`, naming the stage of the result. Include decision, main opportunity and risk, F1–F6 summary, evidence list with sources and check dates, gaps with affected actions, missing deliverables, and evidence limits. Each sync of a new or refreshed run adds a new Note; do not overwrite earlier Notes. |
 | Current and next actions | Task linked to the company | One Task per action, with its preconditions in the body. Do not mark Tasks done. |
 | Email draft | Note | Title starts with `草稿 / Draft — 未发送`. Never record it as a sent email, activity or reply. |
 | Follow or conditional follow decision | Opportunity | Only when the operator's confirmed plan includes it. Use the first pipeline stage; do not set amount, close date or probability unless the operator supplies them. |
@@ -40,7 +40,7 @@ Do not write: unapproved or merely selected candidates, excluded candidates, sea
 A customer whose research was approved but is now paused for identity conflict may be saved when the operator explicitly confirms a write plan that includes the paused customer and its pause information. Do not require research to resume or finish before recording the pause.
 
 - First resolve which Company record the pause belongs to using the existing matching rules. If the CRM target itself is ambiguous, ask the operator to identify it; do not guess, merge legal entities or overwrite disputed identity fields. Other customers can still proceed.
-- Plan the Company and a pause Note, plus clarification Tasks if requested. Set `GTCBI status` to `identity conflict` if that field exists; otherwise put the status prominently in the Note. Label it `主体冲突暂停 / Identity conflict — paused`, not completed or verified.
+- Plan the Company and a pause Note, plus clarification Tasks if requested. Set `Background check status` to `identity conflict` if that field exists; otherwise put the status prominently in the Note. Label it `主体冲突暂停 / Identity conflict — paused`, not completed or verified.
 - The attached Note must state the concrete pause reason, the conflicting claims and their sources/check dates where known, what remains unverified, the information or official verification needed, and the condition for resuming research. Retain the run/candidate IDs and original research dates. If the pause reason or supporting information has not been supplied or recorded, request the missing information before writing that customer's pause record; never invent it or save only an unexplained status.
 - Recording the pause does not clear the conflict, resume formal research, create an Opportunity, or authorize outreach or a draft. Keep disputed contacts and claims clearly unverified in the Note rather than promoting them to verified contact or company fields.
 - Read back the Company status and linked pause Note. Report it as saved with research still paused; report missing or unattached Notes as partial writes, not a fully saved pause record.
@@ -51,12 +51,14 @@ Create these once in Twenty (Settings → Data model → Companies → add field
 
 | Field | Type | Content |
 | --- | --- | --- |
-| GTCBI decision | Select: follow / conditional follow / defer / stop | Latest concluded decision |
-| GTCBI research date | Date | Actual check date of the latest run |
-| GTCBI run ID | Text | Latest run ID |
-| GTCBI candidate ID | Text | e.g. `CAND-003`, if the company came from a discovery pool |
-| GTCBI status | Select: completed / stopped / identity conflict | Execution status of the latest run |
-| GTCBI key gap | Text | The gap that most affects the next action |
+| Background check decision | Select: follow / conditional follow / defer / stop | Latest concluded decision |
+| Background check date | Date | Actual check date of the latest run |
+| Background check run ID | Text | Latest run ID |
+| Background check candidate ID | Text | e.g. `CAND-003`, if the company came from a discovery pool |
+| Background check status | Select: completed / stopped / identity conflict | Execution status of the latest run |
+| Background check key gap | Text | The gap that most affects the next action |
+
+Workspaces set up under earlier versions may use the older names: fields `GTCBI decision`, `GTCBI research date`, `GTCBI run ID`, `GTCBI candidate ID`, `GTCBI status`, `GTCBI key gap`, and Note titles starting `GTCBI 背调`. Use the field names the workspace actually has, and treat a Note titled `GTCBI 背调 …` with the same run ID as the same Note for duplicate checks.
 
 ### Standard fields and tool inputs in a Twenty Cloud workspace (checked 2026-11-11 through MCP)
 
@@ -73,7 +75,7 @@ Workspaces can differ, so confirm against the connected one, but expect:
 ## Write safely
 
 - Work one customer at a time and keep customers independent: a failure for one does not block or roll back the others.
-- Preserve existing CRM data. Fill empty standard fields; do not overwrite a non-empty value that differs from research. Report the difference and let the operator decide. GTCBI custom fields may be updated to the latest run.
+- Preserve existing CRM data. Fill empty standard fields; do not overwrite a non-empty value that differs from research. Report the difference and let the operator decide. Background-check custom fields may be updated to the latest run.
 - Corrections: within the same sync, a record just written may be corrected when it is wrong or made outdated by a change the operator requested mid-sync; report what was changed. Notes from earlier syncs are never edited: add a new Note that states the correction. Earlier Tasks are not edited or closed; list duplicates for the operator. On the operator's explicit request, any existing record may be updated as asked; show the change in a plan first and report it afterwards.
 - Re-running the same sync must not create duplicates: reuse the company and persons, and skip a Note or Task whose run ID and title already exist. Check this through `find_many_note_targets` / `find_many_task_targets` filtered by the company's `targetCompanyId` (each result carries the note or task title), not by a workspace-wide title search.
 - Each Note or Task is two writes: the record, then its target. If the target write fails, the record exists but is not attached; report it with its ID as unattached rather than as saved or failed.
@@ -87,4 +89,4 @@ After writing, read the records back, then list per customer what was created, u
 
 ## 中文
 
-把背调结果写入 Twenty CRM 是可选的独立动作，方向为单向：GTCBI → Twenty。必须先确认宿主确实连接了 Twenty 工具，再展示写入计划（哪些客户、写哪些记录），并取得明确确认（如“确认写入 Twenty”）后才写。先查重再新建；不覆盖 CRM 中已有且不同的内容；可写已获批并完成背调的客户，也可在操作人明确确认包含暂停信息的写入计划后，保存主体冲突暂停的客户。暂停记录必须注明具体缘由、冲突证据与来源（日期已知时记录）、未核实项、待补信息及恢复条件，并标为“主体冲突暂停”，不得标为已完成或已核实；信息缺失先补充，不捏造。若无法确定对应的 CRM 公司记录，先请操作人确认，不误关联。保存不代表恢复背调、创建商机或允许外联，写后须回读暂停备注与关联；邮件只作为“草稿，未发送”的备注；不标记已发送、已回复或成交状态。写完逐客户报告新建、更新、跳过和失败的记录。未连接时如实说明，改用普通导出，不索要密钥。
+把背调结果写入 Twenty CRM 是可选的独立动作，方向为单向：本技能 → Twenty。必须先确认宿主确实连接了 Twenty 工具，再展示写入计划（哪些客户、写哪些记录），并取得明确确认（如“确认写入 Twenty”）后才写。先查重再新建；不覆盖 CRM 中已有且不同的内容；可写已获批并完成背调的客户，也可在操作人明确确认包含暂停信息的写入计划后，保存主体冲突暂停的客户。暂停记录必须注明具体缘由、冲突证据与来源（日期已知时记录）、未核实项、待补信息及恢复条件，并标为“主体冲突暂停”，不得标为已完成或已核实；信息缺失先补充，不捏造。若无法确定对应的 CRM 公司记录，先请操作人确认，不误关联。保存不代表恢复背调、创建商机或允许外联，写后须回读暂停备注与关联；邮件只作为“草稿，未发送”的备注；不标记已发送、已回复或成交状态。写完逐客户报告新建、更新、跳过和失败的记录。未连接时如实说明，改用普通导出，不索要密钥。

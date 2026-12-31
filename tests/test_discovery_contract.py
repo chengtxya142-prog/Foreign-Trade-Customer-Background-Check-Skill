@@ -5,7 +5,7 @@ from pathlib import Path
 
 from discovery_fixtures import approve, discovery_fixture
 
-ROOT = Path(__file__).resolve().parents[1] / "skills" / "gtcbi"
+ROOT = Path(__file__).resolve().parents[1] / "skills" / "foreign-trade-customer-background-check-skill"
 sys.path.insert(0, str(ROOT / "scripts"))
 from discovery_contract import normalize_domain, validate_discovery, validate_gate
 
