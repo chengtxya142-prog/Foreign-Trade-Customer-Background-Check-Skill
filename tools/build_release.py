@@ -1,4 +1,4 @@
-"""Build dist/gtcbi-<VERSION>.zip with a single top-level gtcbi/ folder (Agent Skills layout)."""
+"""Build dist/Foreign-Trade-Customer-Background-Check-Model-<VERSION>.zip with a single top-level gtcbi/ folder (Agent Skills layout)."""
 import pathlib, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -13,7 +13,7 @@ def main() -> int:
     if f'version: "{version}"' not in skill_md:
         print(f"SKILL.md metadata version does not match VERSION {version}", file=sys.stderr)
         return 1
-    out = ROOT / "dist" / f"gtcbi-{version}.zip"
+    out = ROOT / "dist" / f"Foreign-Trade-Customer-Background-Check-Model-{version}.zip"
     out.parent.mkdir(exist_ok=True)
     files = sorted(
         p for p in SKILL.rglob("*")

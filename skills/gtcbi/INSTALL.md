@@ -3,7 +3,7 @@
 Skill ID: `gtcbi`. Keep this folder named `gtcbi`; it must match the `name` in `SKILL.md`.
 
 ## Claude.ai / Claude desktop app
-Upload the release zip (`gtcbi-<version>.zip`) as is: Settings → Capabilities → Skills → Upload. 在“设置 → 功能 → 技能”上传整个 zip，不要解压。
+Upload the release zip (`Foreign-Trade-Customer-Background-Check-Model-<version>.zip`) as is: Settings → Capabilities → Skills → Upload. 在“设置 → 功能 → 技能”上传整个 zip，不要解压。
 
 ## Other apps / 其他应用
 Unzip, then copy the whole `gtcbi` folder (not just `SKILL.md`) into the skill directory:

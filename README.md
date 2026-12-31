@@ -17,7 +17,7 @@ The project is delivered as a reusable **Skill**, supported by operating rules, 
 
 ## Install
 
-Download `gtcbi-<version>.zip` from the [latest release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest). It contains one folder, `gtcbi/`, a self-contained [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`, `references/`, `scripts/`, `examples/`, `assets/`, `INSTALL.md`). Upload the zip as is, or unzip it and copy the whole `gtcbi` folder to your agent's skill directory:
+Download `Foreign-Trade-Customer-Background-Check-Model-<version>.zip` from the [latest release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest). It contains one folder, `gtcbi/`, a self-contained [Agent Skills](https://agentskills.io/specification) folder (`SKILL.md`, `references/`, `scripts/`, `examples/`, `assets/`, `INSTALL.md`). Upload the zip as is, or unzip it and copy the whole `gtcbi` folder to your agent's skill directory:
 
 | Agent | Personal install | Per-project install |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Companies are matched before being created, existing CRM values are not overwrit
 
 ### 安装
 
-从 [最新 Release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest) 下载 `gtcbi-<版本>.zip`。Claude.ai / Claude 桌面版：在“设置 → 功能 → 技能”直接上传该 zip。其他应用：解压后把整个 `gtcbi` 文件夹复制到技能目录——Claude Code `~/.claude/skills/`，Codex `~/.codex/skills/`，Google Antigravity `~/.gemini/config/skills/`（旧版 `~/.gemini/antigravity/skills/`），Gemini CLI `~/.gemini/skills/`，Hermes `~/.hermes/skills/`；项目内安装用 `<项目>/.agents/skills/`（Codex 和 Antigravity 都会读取）。文件夹名必须保持 `gtcbi`。重启或新开会话后，用中文提问（如“对 Wellbots 进行背调”）或输入 `/gtcbi` 即可使用。
+从 [最新 Release](https://github.com/chengtxya142-prog/gtcbi-cc/releases/latest) 下载 `Foreign-Trade-Customer-Background-Check-Model-<版本>.zip`。Claude.ai / Claude 桌面版：在“设置 → 功能 → 技能”直接上传该 zip。其他应用：解压后把整个 `gtcbi` 文件夹复制到技能目录——Claude Code `~/.claude/skills/`，Codex `~/.codex/skills/`，Google Antigravity `~/.gemini/config/skills/`（旧版 `~/.gemini/antigravity/skills/`），Gemini CLI `~/.gemini/skills/`，Hermes `~/.hermes/skills/`；项目内安装用 `<项目>/.agents/skills/`（Codex 和 Antigravity 都会读取）。文件夹名必须保持 `gtcbi`。重启或新开会话后，用中文提问（如“对 Wellbots 进行背调”）或输入 `/gtcbi` 即可使用。
 
 ### 两种使用方式
 
